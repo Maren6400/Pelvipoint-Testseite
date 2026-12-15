@@ -1,0 +1,14 @@
+# Einzige Hauptadresse: https://pelvipoint.de/
+# www und http werden in einem Schritt per 301 dorthin weitergeleitet.
+# Ausgenommen: Prüfdateien für die Verlängerung des SSL-Zertifikats.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteCond %{HTTP_HOST} ^www\.pelvipoint\.de(:\d+)?$ [NC]
+RewriteRule ^ https://pelvipoint.de%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteCond %{HTTP_HOST} ^pelvipoint\.de(:\d+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://pelvipoint.de%{REQUEST_URI} [R=301,L]
+</IfModule>
